@@ -1,0 +1,167 @@
+# Non-secret defaults for the Presela ad account.
+# Secrets live in .env only. Budgets below are dollars; the API receives cents.
+
+graph_api_version: "v27.0" # Marketing API current as of 2026-11-04
+shopify_api_version: "2026-10"
+
+account:
+  ad_account_id: "act_1480509700094252"
+  ad_account_name: "Presela Ad Account"
+  pixel_id: "1197873579259925"
+  pixel_name: "Presela Main Pixel"
+  page_name: "Shop Presela"
+  instagram_handle: "preselaofficial"
+  timezone: "America/Los_Angeles" # verify with: python cli.py whoami
+  currency: "USD"
+  store_url: "https://shop.presela.com"
+  shopify_store: "jz0znt-h1.myshopify.com"
+  # Use this catalog only if a command explicitly needs one.
+  allowed_catalog_id: "1024189614092414"
+  # Belongs to another store. Every write is scanned for this id and refused.
+  forbidden_catalog_id: "1123271050513865"
+
+budgets:
+  default_daily_dollars: 25
+  hard_max_daily_dollars: 25
+  store_unit_warning: 3
+  store_value_warning: 60
+
+campaign:
+  objective: "OUTCOME_SALES"
+  buying_type: "AUCTION"
+  special_ad_categories: []
+  budget_level: "ABO" # daily budget on the ad set, never the campaign
+  billing_event: "IMPRESSIONS"
+  bid_strategy: "LOWEST_COST_WITHOUT_CAP"
+  optimization_goal: "OFFSITE_CONVERSIONS"
+  custom_event_type: "PURCHASE"
+  destination_type: "WEBSITE"
+  status: "PAUSED"
+  attribution:
+    click_days: 7
+    view_days: 1
+
+targeting:
+  countries: ["US"]
+  age_min: 18
+  # Omitted age_max means 65+ on Meta. Do not send 65 if you want a hard cap.
+  age_max: null
+  advantage_audience: true
+  advantage_placements: true # omit placement lists so Advantage+ placements stay on
+
+# Appended to every creative. Does not change the visible URL.
+url_tags: "utm_source=meta&utm_medium=paid&utm_campaign={{campaign.name}}&utm_content={{ad.name}}"
+
+rules:
+  allow_round_down: false
+  headline_min_words: 4
+  banned_claims_mode: "block" # block | warn
+  urgency_phrases:
+    - "today only"
+    - "ends today"
+    - "last chance"
+  banned_phrases:
+    - "people bought"
+    - "sold out"
+    - "no drilling"
+    - "cure"
+    - "cures"
+    - "heals"
+    - "lymphatic"
+    - "detox"
+    - "weight loss"
+    - "infinity hoop"
+    - "furva"
+    - "histrips"
+  link_prefix: "https://shop.presela.com/products/"
+  # Meta upload limits. Aspect ratio is a warning, not a block.
+  max_image_bytes: 31457280
+  max_video_bytes: 4294967296
+
+enhancements:
+  # Music is not a creative_features_spec key. Meta rejects "music".
+  # Opt out by sending an empty audios list on asset_feed_spec.
+  opt_out_music_via_empty_audios: true
+  # Never send. Error 3858504: set individual features instead.
+  never_send:
+    - "standard_enhancements"
+  # Not real feature keys as of Marketing API v27 (checked 2026-12-18).
+  # 3d_animation is covered by image_animation ("Add animation").
+  renamed_or_invalid:
+    music: "use asset_feed_spec.audios = []"
+    "3d_animation": "use image_animation"
+    standard_enhancements: "removed in v22; error 3858504"
+  # Individual OPT_OUT list.
+  # Union of the launch plan, the v27 Advantage+ creative docs, and the
+  # generative-AI feature names. Obscure placement-tag keys from third-party
+  # probes (fb_feed_tag, ig_glados_feed, and similar) are intentionally absent;
+  # add one here only after whoami / a single paused test accepts it.
+  features:
+    - adapt_to_placement
+    - add_text_overlay
+    - advantage_plus_creative
+    - creative_stickers
+    - description_automation
+    - enhance_cta
+    - generate_cta
+    - image_animation
+    - image_background_gen
+    - image_brightness_and_contrast
+    - image_templates
+    - image_text_translation
+    - image_touchups
+    - image_uncrop
+    - inline_comment
+    - media_type_automation
+    - pac_relaxation
+    - product_extensions
+    - profile_card
+    - reveal_details_over_time
+    - show_destination_blurbs
+    - show_summary
+    - site_extensions
+    - text_generation
+    - text_optimizations
+    - text_translation
+    - translate_voiceover
+    - video_auto_crop
+    - video_filtering
+    - video_uncrop
+
+# Product cost for profit. Fill these in before trusting the profit line.
+# Profit = revenue − unit_cost − (2.9% + $0.30 per order) − ad spend.
+costs:
+  "Seed Calendar":
+    unit_cost: 0
+    units_per_order: 1
+
+fees:
+  percent: 0.029
+  fixed: 0.30
+
+vip:
+  # 10-day free trial, then $39.99 every 28 days. Net ≈ $38.53 per charge.
+  match:
+    - "VIP"
+  trial_days: 10
+  gross_price: 39.99
+  interval_days: 28
+  net_per_charge: 38.53
+  # true = Shopify orders already include rebill charges, so do not add them again.
+  included_in_shopify: true
+
+reporter:
+  breakeven_roas: 2.0
+  low_ctr_spend: 10
+  low_ctr: 0.01
+  low_ctr_impressions: 1000
+  no_atc_spend: 20
+  no_sales_campaign_spend: 35
+  scale_pct: 0.20
+
+guard:
+  # WATCH | RECOMMEND | ACT_WITH_VETO
+  # FULL_AUTO is refused. This tool never raises budgets or edits creatives.
+  trust: "WATCH"
+  veto_window_minutes: 30
+  breakeven_roas: 2.0
