@@ -198,7 +198,7 @@ def cmd_whoami(_args: argparse.Namespace) -> int:
         return 2
     print(f"Ad account {info.get('name')}  {cfg['account']['ad_account_id']}")
     print(f"Timezone {info.get('timezone_name')}  currency {info.get('currency')}")
-    print(f"Page id {found.get('page_id') or '(not found \u2014 check the page name and token)'}")
+    print(f"Page id {found.get('page_id') or '(not found — check the page name and token)'}")
     print(f"Instagram user id {found.get('ig_user_id') or '(not found)'}")
     print("Put the page id and Instagram id in .env as META_PAGE_ID and META_IG_USER_ID.")
     return 0
