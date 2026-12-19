@@ -3,368 +3,198 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Presela Desk</title>
+<title>Presela Ads</title>
 <style>
   :root {
-    --bg: #0f0f0f;
-    --card: #1a1a1a;
+    --bg: #0b0b0b;
+    --card: #161616;
     --border: #2a2a2a;
-    --text: #f5f5f5;
-    --muted: #9a9a9a;
+    --text: #f0f0f0;
+    --muted: #8a8a8a;
     --green: #3dd68c;
+    --red: #ff5a5a;
     --orange: #f5a623;
-    --gray-line: #6b6b6b;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     background: var(--bg);
     color: var(--text);
     min-height: 100vh;
-    padding-bottom: 80px;
+    padding-bottom: 72px;
   }
   header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
     padding: 16px 18px 8px;
-  }
-  header h1 {
-    margin: 0;
-    font-size: 22px;
-    font-weight: 600;
-  }
-  .icons { display: flex; gap: 16px; color: var(--muted); font-size: 20px; }
-  .overview {
-    margin: 8px 16px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 14px 16px;
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    align-items: center;
-    font-size: 16px;
   }
-  .range-row {
-    display: flex;
-    gap: 8px;
-    margin: 12px 16px;
-    align-items: center;
-  }
-  .range-pill {
-    flex: 1;
-    background: var(--card);
+  header h1 { margin: 0; font-size: 20px; font-weight: 600; }
+  .badge {
+    background: #222;
     border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 10px 12px;
-    font-size: 14px;
-    color: var(--muted);
-  }
-  .icon-btn {
-    width: 42px;
-    height: 42px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    background: var(--card);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--muted);
-    font-size: 18px;
-  }
-  .tabs {
-    display: flex;
-    gap: 6px;
-    margin: 0 16px 16px;
-    overflow-x: auto;
-    padding-bottom: 4px;
-  }
-  .tab {
-    flex-shrink: 0;
-    padding: 8px 14px;
     border-radius: 20px;
-    border: 1px solid var(--border);
-    background: var(--card);
+    padding: 4px 10px;
+    font-size: 12px;
     color: var(--muted);
-    font-size: 14px;
-  }
-  .tab.active {
-    background: #2a2a2a;
-    color: var(--text);
-    border-color: #3a3a3a;
   }
   .card {
-    margin: 0 16px 16px;
+    margin: 12px 16px;
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 18px 16px 20px;
+    border-radius: 14px;
+    padding: 16px;
   }
-  .toggle-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 12px;
-    font-size: 14px;
-    color: var(--muted);
-  }
-  .pill {
-    background: #2a2a2a;
-    border-radius: 20px;
-    padding: 6px 12px;
-    font-size: 13px;
-    color: var(--text);
-  }
-  .big {
-    font-size: 42px;
-    font-weight: 700;
-    letter-spacing: -0.5px;
-    margin: 4px 0 8px;
-  }
-  .green { color: var(--green); }
-  .muted { color: var(--muted); font-size: 14px; }
-  .stats {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 12px;
-    margin-top: 18px;
-    padding-top: 16px;
-    border-top: 1px solid var(--border);
-  }
-  .stat .label { font-size: 13px; color: var(--muted); }
-  .stat .value { font-size: 18px; font-weight: 600; margin-top: 2px; }
-  .stat .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
-  .chart-header {
+  .card h2 { margin: 0 0 10px; font-size: 16px; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .row {
     display: flex;
     justify-content: space-between;
-    align-items: baseline;
-    margin-bottom: 8px;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #222;
   }
-  .chart-header h2 { margin: 0; font-size: 17px; font-weight: 600; }
-  .legend { font-size: 13px; color: var(--muted); }
-  .legend span { margin-left: 12px; }
-  .legend .rev { color: var(--gray-line); }
-  .legend .prof { color: var(--orange); }
-  canvas { width: 100%; height: 200px; margin-top: 8px; }
-  .note {
-    text-align: center;
-    color: var(--muted);
+  .row:last-child { border-bottom: none; }
+  .status {
     font-size: 12px;
-    margin: 8px 16px 24px;
+    padding: 3px 8px;
+    border-radius: 12px;
   }
+  .pass { background: #1a3a2a; color: var(--green); }
+  .fail { background: #3a1a1a; color: var(--red); }
+  .warn { background: #3a2a1a; color: var(--orange); }
+  textarea {
+    width: 100%;
+    min-height: 120px;
+    background: #111;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    padding: 10px;
+    font-size: 13px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    resize: vertical;
+  }
+  button {
+    background: #222;
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 14px;
+    margin-top: 8px;
+    width: 100%;
+  }
+  button.primary { background: #1a3a2a; border-color: #2a5a3a; color: var(--green); }
+  .enhancement {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    font-size: 13px;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+  .dot.green { background: var(--green); }
+  .dot.orange { background: var(--orange); }
   nav {
     position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
+    bottom: 0; left: 0; right: 0;
     background: #111;
     border-top: 1px solid var(--border);
     display: flex;
     justify-content: space-around;
-    padding: 10px 0 14px;
+    padding: 10px 0 16px;
     font-size: 11px;
     color: var(--muted);
   }
   nav div { text-align: center; }
-  nav .active { color: var(--orange); }
-  nav .icon { font-size: 20px; margin-bottom: 2px; }
+  nav .active { color: var(--green); }
+  nav .icon { font-size: 18px; }
 </style>
 </head>
 <body>
 <header>
-  <h1>Desk</h1>
-  <div class="icons">
-    <span>&#128276;</span>
-    <span>+</span>
-    <span>&#9776;</span>
-  </div>
+  <h1>Presela Ads</h1>
+  <span class="badge">PAUSED ONLY</span>
 </header>
 
-<div class="overview">
-  <span>Overview</span>
-  <span>&#9662;</span>
+<div class="card">
+  <h2>Launch Desk</h2>
+  <p class="muted">Paste a sheet or use the seed. Everything is created paused. Advantage+ enhancements are forced OPT_OUT.</p>
+  <textarea id="sheet" placeholder="product,test,ad_code,angle,hook,format,media_file,primary_text_1,...">product,test,ad_code,angle,hook,format,media_file,primary_text_1,headline_1,link,price_in_ad,cta,daily_budget,allow_urgency
+Seed Calendar,1,V2,Gift Mom,The Gift That Grows,video,media/seed_v2.mp4,"The gift that grows. $19.","The Gift That Grows — $19",https://shop.presela.com/products/seed-calendar,19,SHOP_NOW,25,no</textarea>
+  <button class="primary" onclick="checkSheet()">Check rules</button>
 </div>
 
-<div class="range-row">
-  <div class="range-pill" id="range-label">7D · Oct 27 – Nov 2</div>
-  <div class="icon-btn">↻</div>
-  <div class="icon-btn" style="position:relative;">
-    <span style="color:#3dd68c; font-size:8px; position:absolute; top:8px; right:8px;">&#9679;</span>
-    &#9993;
-  </div>
-</div>
-
-<div class="tabs">
-  <div class="tab">Today</div>
-  <div class="tab">Yesterday</div>
-  <div class="tab active">7D</div>
-  <div class="tab">30D</div>
-  <div class="tab">MTD</div>
-  <div class="tab">Last month</div>
+<div class="card" id="results" style="display:none;">
+  <h2>Preflight</h2>
+  <div id="result-list"></div>
 </div>
 
 <div class="card">
-  <div class="toggle-row">
-    <span>Net profit</span>
-    <span class="pill">All</span>
-    <span style="color:var(--muted);">Google Ads only</span>
-  </div>
-  <div class="big" id="net-profit">$70,987</div>
-  <div>
-    <span class="green" id="change">+5.1%</span>
-    <span class="muted"> vs the prior 7 days &nbsp; </span>
-    <span class="muted" id="margin">30.5% margin</span>
-    <span class="muted"> &nbsp; 20.5% excl. WTC</span>
-  </div>
-  <div class="muted" style="margin-top:6px;" id="after-tax">After US taxes $43,672 (−$27,314, 38.5%)</div>
-
-  <div class="stats">
-    <div class="stat">
-      <div class="label">Revenue</div>
-      <div class="value" id="revenue">$233,126</div>
-      <div class="sub"><span id="orders">1,045 orders</span> <span class="green">+0.6%</span></div>
-    </div>
-    <div class="stat">
-      <div class="label">Expenses</div>
-      <div class="value" id="expenses">$162,139</div>
-      <div class="sub" id="expenses-pct">69.6% of revenue</div>
-    </div>
-    <div class="stat">
-      <div class="label">Refunds</div>
-      <div class="value" id="refunds">$5,406</div>
-      <div class="sub" id="refund-orders">57 orders</div>
-    </div>
-  </div>
+  <h2>Enhancements (forced OPT_OUT)</h2>
+  <div class="enhancement"><span><span class="dot green"></span>image_animation</span><span class="muted">OPT_OUT</span></div>
+  <div class="enhancement"><span><span class="dot green"></span>text_optimizations</span><span class="muted">OPT_OUT</span></div>
+  <div class="enhancement"><span><span class="dot green"></span>product_extensions</span><span class="muted">OPT_OUT</span></div>
+  <div class="enhancement"><span><span class="dot green"></span>music (audios: [])</span><span class="muted">OFF</span></div>
+  <p class="muted" style="margin-top:8px;">Verified on create. If any stay enrolled the ad stays paused.</p>
 </div>
 
 <div class="card">
-  <div class="chart-header">
-    <h2>Revenue and profit</h2>
-    <div class="legend">
-      <span class="rev">— Revenue</span>
-      <span class="prof">— Profit</span>
-    </div>
-  </div>
-  <div class="muted" id="chart-sub" style="margin-bottom:4px;">7 days · best day Oct 31 ($79,154)</div>
-  <canvas id="chart"></canvas>
+  <h2>Safety</h2>
+  <div class="row"><span>Created status</span><span class="status pass">PAUSED</span></div>
+  <div class="row"><span>Activation</span><span class="status warn">type YES</span></div>
+  <div class="row"><span>Live creative edits</span><span class="status fail">blocked</span></div>
+  <div class="row"><span>Deletes</span><span class="status fail">blocked</span></div>
+  <div class="row"><span>Budget raises</span><span class="status fail">blocked</span></div>
 </div>
 
-<div class="note" id="note">Sample data — run the reporter to replace with real numbers.</div>
+<div class="card">
+  <h2>How to launch for real</h2>
+  <p class="muted">This page is a mobile preflight desk. Actual creation still runs on your computer:</p>
+  <p class="muted" style="font-family:monospace; font-size:12px;">python cli.py check sheets/examples/seed_calendar_test1.csv<br>python cli.py launch sheets/examples/seed_calendar_test1.csv</p>
+  <p class="muted">Tokens stay in .env on the machine. Nothing is sent from the browser.</p>
+</div>
 
 <nav>
-  <div><div class="icon">&#128231;</div>Inbox</div>
-  <div class="active"><div class="icon">$</div>Profit</div>
-  <div><div class="icon">&#128737;</div>Disputes</div>
-  <div><div class="icon">&#128101;</div>Customers</div>
-  <div><div class="icon">&#9776;</div>More</div>
+  <div class="active"><div class="icon">✓</div>Check</div>
+  <div><div class="icon">+</div>Launch</div>
+  <div><div class="icon">⚡</div>Enhance</div>
+  <div><div class="icon">⚙</div>Rules</div>
 </nav>
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script>
-function money(n) {
-  return '$' + Math.round(n).toLocaleString();
-}
-function loadData() {
-  return fetch('data.json')
-    .then(r => r.ok ? r.json() : Promise.reject())
-    .catch(() => ({
-      period: "7D",
-      label: "7D · Oct 27 – Nov 2",
-      net_profit: 70987,
-      profit_change_pct: 5.1,
-      margin: 30.5,
-      after_tax: 43672,
-      tax_amount: 27315,
-      tax_pct: 38.5,
-      revenue: 233126,
-      revenue_change_pct: 0.6,
-      orders: 1045,
-      expenses: 162139,
-      expenses_pct: 69.6,
-      refunds: 5406,
-      refund_orders: 57,
-      best_day: {date: "Oct 31", revenue: 79154},
-      days: [
-        {date: "Oct 27", revenue: 28500, profit: 4200},
-        {date: "Oct 28", revenue: 31200, profit: 5100},
-        {date: "Oct 29", revenue: 34800, profit: 6800},
-        {date: "Oct 30", revenue: 29100, profit: 3900},
-        {date: "Oct 31", revenue: 79154, profit: 42800},
-        {date: "Nov 1", revenue: 21400, profit: 6200},
-        {date: "Nov 2", revenue: 8972, profit: 1987}
-      ],
-      note: "Sample data."
-    }));
-}
-loadData().then(d => {
-  document.getElementById('range-label').textContent = d.label || '7D';
-  document.getElementById('net-profit').textContent = money(d.net_profit);
-  document.getElementById('change').textContent = (d.profit_change_pct >= 0 ? '+' : '') + d.profit_change_pct + '%';
-  document.getElementById('margin').textContent = d.margin + '% margin';
-  document.getElementById('after-tax').textContent =
-    'After US taxes ' + money(d.after_tax) + ' (−' + money(d.tax_amount) + ', ' + d.tax_pct + '%)';
-  document.getElementById('revenue').textContent = money(d.revenue);
-  document.getElementById('orders').textContent = d.orders.toLocaleString() + ' orders';
-  document.getElementById('expenses').textContent = money(d.expenses);
-  document.getElementById('expenses-pct').textContent = d.expenses_pct + '% of revenue';
-  document.getElementById('refunds').textContent = money(d.refunds);
-  document.getElementById('refund-orders').textContent = d.refund_orders + ' orders';
-  if (d.best_day) {
-    document.getElementById('chart-sub').textContent =
-      (d.period || '7 days') + ' · best day ' + d.best_day.date + ' (' + money(d.best_day.revenue) + ')';
+function checkSheet() {
+  const text = document.getElementById('sheet').value.trim();
+  const lines = text.split('\n').filter(l => l.trim());
+  if (lines.length < 2) {
+    alert('Need a header + at least one row');
+    return;
   }
-  if (d.note) document.getElementById('note').textContent = d.note;
-
-  const labels = (d.days || []).map(x => x.date);
-  const rev = (d.days || []).map(x => x.revenue);
-  const prof = (d.days || []).map(x => x.profit);
-
-  new Chart(document.getElementById('chart'), {
-    type: 'line',
-    data: {
-      labels,
-      datasets: [
-        {
-          label: 'Revenue',
-          data: rev,
-          borderColor: '#6b6b6b',
-          backgroundColor: 'transparent',
-          tension: 0.35,
-          pointRadius: 0,
-          borderWidth: 2
-        },
-        {
-          label: 'Profit',
-          data: prof,
-          borderColor: '#f5a623',
-          backgroundColor: 'rgba(245,166,35,0.15)',
-          tension: 0.35,
-          pointRadius: 0,
-          borderWidth: 2.5,
-          fill: true
-        }
-      ]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: { legend: { display: false } },
-      scales: {
-        x: { grid: { display: false }, ticks: { color: '#9a9a9a', font: { size: 11 } } },
-        y: {
-          grid: { color: '#2a2a2a' },
-          ticks: {
-            color: '#9a9a9a',
-            font: { size: 11 },
-            callback: v => '$' + (v/1000).toFixed(0) + 'k'
-          }
-        }
-      }
-    }
-  });
-});
+  const headers = lines[0].split(',').map(h => h.trim());
+  const results = [];
+  for (let i = 1; i < lines.length; i++) {
+    const cols = lines[i].split(',');
+    const row = {};
+    headers.forEach((h, idx) => row[h] = (cols[idx] || '').trim());
+    const reasons = [];
+    if (!row.product) reasons.push('missing product');
+    if (!row.price_in_ad) reasons.push('missing price');
+    if (row.link && !row.link.startsWith('https://shop.presela.com')) reasons.push('link must be shop.presela.com');
+    if (row.cta && row.cta !== 'SHOP_NOW') reasons.push('CTA must be SHOP_NOW');
+    if (row.daily_budget && Number(row.daily_budget) > 25) reasons.push('budget > $25');
+    results.push({
+      name: (row.product || 'row') + ' | ' + (row.ad_code || ''),
+      ok: reasons.length === 0,
+      reasons
+    });
+  }
+  const list = document.getElementById('result-list');
+  list.innerHTML = results.map(r =>
+    `<div class="row"><span>${r.name}</span><span class="status ${r.ok ? 'pass' : 'fail'}">${r.ok ? 'PASS' : r.reasons.join(', ')}</span></div>`
+  ).join('');
+  document.getElementById('results').style.display = 'block';
+}
 </script>
 </body>
 </html>
