@@ -14,132 +14,42 @@
     --green: #3dd68c;
     --red: #ff5c5c;
     --orange: #f5a623;
-    --blue: #4d9fff;
   }
   * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    padding-bottom: 80px;
-  }
-  header {
-    padding: 18px 16px 10px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid var(--border);
-  }
-  header h1 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.2px; }
-  .badge {
-    background: #1a2a1a;
-    color: var(--green);
-    border: 1px solid #2a4a2a;
-    border-radius: 20px;
-    padding: 4px 10px;
-    font-size: 11px;
-    font-weight: 600;
-  }
-  .tabs {
-    display: flex;
-    gap: 4px;
-    padding: 10px 16px 0;
-    overflow-x: auto;
-  }
-  .tab {
-    flex-shrink: 0;
-    padding: 8px 14px;
-    border-radius: 20px;
-    background: transparent;
-    border: 1px solid transparent;
-    color: var(--muted);
-    font-size: 14px;
-  }
-  .tab.active {
-    background: #1e1e1e;
-    color: var(--text);
-    border-color: var(--border);
-  }
-  .card {
-    margin: 12px 16px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 16px;
-  }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 80px; }
+  header { padding: 18px 16px 10px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
+  header h1 { margin: 0; font-size: 18px; font-weight: 600; }
+  .badge { background: #1a2a1a; color: var(--green); border: 1px solid #2a4a2a; border-radius: 20px; padding: 4px 10px; font-size: 11px; font-weight: 600; }
+  .tabs { display: flex; gap: 4px; padding: 10px 16px 0; overflow-x: auto; }
+  .tab { flex-shrink: 0; padding: 8px 14px; border-radius: 20px; color: var(--muted); font-size: 14px; }
+  .tab.active { background: #1e1e1e; color: var(--text); border: 1px solid var(--border); }
+  .card { margin: 12px 16px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
   .card h2 { margin: 0 0 12px; font-size: 15px; font-weight: 600; }
   .muted { color: var(--muted); font-size: 13px; line-height: 1.45; }
-  textarea {
-    width: 100%;
-    min-height: 140px;
-    background: #0e0e0e;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    color: var(--text);
-    padding: 12px;
-    font-size: 12.5px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    resize: vertical;
-    margin: 10px 0;
-  }
-  button {
-    background: #1e1e1e;
-    border: 1px solid var(--border);
-    color: var(--text);
-    border-radius: 12px;
-    padding: 12px;
-    font-size: 14px;
-    font-weight: 500;
-    width: 100%;
-    margin-top: 6px;
-  }
-  button.primary {
-    background: #1a3a2a;
-    border-color: #2a5a3a;
-    color: var(--green);
-  }
-  .row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 12px 0;
-    border-bottom: 1px solid #222;
-  }
+  input, textarea { width: 100%; background: #0e0e0e; border: 1px solid var(--border); border-radius: 12px; color: var(--text); padding: 12px; font-size: 14px; margin: 8px 0; }
+  textarea { min-height: 120px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; resize: vertical; }
+  button { background: #1e1e1e; border: 1px solid var(--border); color: var(--text); border-radius: 12px; padding: 12px; font-size: 14px; width: 100%; margin-top: 6px; }
+  button.primary { background: #1a3a2a; border-color: #2a5a3a; color: var(--green); }
+  .row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #222; }
   .row:last-child { border-bottom: none; }
-  .status {
-    font-size: 11px;
-    padding: 4px 8px;
-    border-radius: 10px;
-    font-weight: 600;
-  }
+  .status { font-size: 11px; padding: 4px 8px; border-radius: 10px; font-weight: 600; }
   .pass { background: #1a3a2a; color: var(--green); }
   .fail { background: #3a1a1a; color: var(--red); }
   .warn { background: #3a2a1a; color: var(--orange); }
   .enh { display: flex; justify-content: space-between; padding: 8px 0; font-size: 13px; }
   .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; margin-right: 6px; background: var(--green); }
-  nav {
-    position: fixed;
-    bottom: 0; left: 0; right: 0;
-    background: #0f0f0f;
-    border-top: 1px solid var(--border);
-    display: flex;
-    justify-content: space-around;
-    padding: 8px 0 18px;
-    font-size: 11px;
-    color: var(--muted);
-  }
-  nav div { text-align: center; cursor: pointer; }
+  nav { position: fixed; bottom: 0; left: 0; right: 0; background: #0f0f0f; border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 0 18px; font-size: 11px; color: var(--muted); }
+  nav div { text-align: center; }
   nav .active { color: var(--green); }
-  nav .icon { font-size: 20px; margin-bottom: 2px; }
+  nav .icon { font-size: 20px; }
   .hidden { display: none; }
+  #conn { font-size: 12px; }
 </style>
 </head>
 <body>
 <header>
   <h1>Presela Ads</h1>
-  <span class="badge">PAUSED ONLY</span>
+  <span class="badge" id="conn">offline</span>
 </header>
 
 <div class="tabs">
@@ -152,26 +62,24 @@
 <div id="check">
   <div class="card">
     <h2>Preflight sheet</h2>
-    <p class="muted">Paste rows. Checks product, price, shop.presela.com link, SHOP_NOW CTA, and $25 budget cap. Nothing is sent to Meta.</p>
+    <p class="muted">Runs locally. If the computer server is on, it also runs the full Python rules.</p>
     <textarea id="sheet">product,test,ad_code,angle,hook,format,media_file,primary_text_1,headline_1,link,price_in_ad,cta,daily_budget,allow_urgency
 Seed Calendar,1,V2,Gift Mom,The Gift That Grows,video,media/seed_v2.mp4,"The gift that grows. $19.","The Gift That Grows — $19",https://shop.presela.com/products/seed-calendar,19,SHOP_NOW,25,no</textarea>
     <button class="primary" onclick="checkSheet()">Run checks</button>
   </div>
-  <div class="card" id="results" style="display:none;">
-    <h2>Results</h2>
-    <div id="result-list"></div>
-  </div>
+  <div class="card" id="results" style="display:none;"><h2>Results</h2><div id="result-list"></div></div>
 </div>
 
 <div id="launch" class="hidden">
   <div class="card">
-    <h2>Create paused ads</h2>
-    <p class="muted">Real launches run on your computer so the Meta token never leaves your machine.</p>
-    <div class="row"><span>Status on create</span><span class="status pass">PAUSED</span></div>
-    <div class="row"><span>To turn on</span><span class="status warn">type YES</span></div>
-    <div class="row"><span>Live creative edits</span><span class="status fail">blocked</span></div>
-    <div class="row"><span>Deletes / budget raises</span><span class="status fail">blocked</span></div>
-    <p class="muted" style="margin-top:12px; font-family:monospace; font-size:12px;">python cli.py check sheets/examples/seed_calendar_test1.csv<br>python cli.py launch sheets/examples/seed_calendar_test1.csv</p>
+    <h2>Create paused ads from phone</h2>
+    <p class="muted">On your computer run <code>python cli.py serve</code>. Then put its address here (same Wi-Fi).</p>
+    <input id="server" placeholder="http://192.168.1.50:8787" value="http://127.0.0.1:8787">
+    <button onclick="ping()">Test connection</button>
+    <p class="muted" id="ping-status"></p>
+    <input id="confirm" placeholder="Type YES to create paused ads">
+    <button class="primary" onclick="launchPaused()">Create paused ads</button>
+    <p class="muted" id="launch-status"></p>
   </div>
 </div>
 
@@ -190,13 +98,13 @@ Seed Calendar,1,V2,Gift Mom,The Gift That Grows,video,media/seed_v2.mp4,"The gif
 <div id="rules" class="hidden">
   <div class="card">
     <h2>Safety rules</h2>
-    <div class="row"><span>Everything created</span><span class="status pass">PAUSED</span></div>
-    <div class="row"><span>Activation</span><span class="status warn">typed YES only</span></div>
-    <div class="row"><span>Edit live creatives</span><span class="status fail">never</span></div>
-    <div class="row"><span>Delete anything</span><span class="status fail">never</span></div>
-    <div class="row"><span>Raise budgets</span><span class="status fail">never</span></div>
-    <div class="row"><span>Catalog 1123271050513865</span><span class="status fail">blocked</span></div>
-    <p class="muted" style="margin-top:10px;">Price must match Shopify. Headlines contain the price. Link must be shop.presela.com. No banned claims.</p>
+    <div class="row"><span>Created status</span><span class="status pass">PAUSED</span></div>
+    <div class="row"><span>Activation</span><span class="status warn">type YES only</span></div>
+    <div class="row"><span>Live creative edits</span><span class="status fail">never</span></div>
+    <div class="row"><span>Deletes</span><span class="status fail">never</span></div>
+    <div class="row"><span>Budget raises</span><span class="status fail">never</span></div>
+    <div class="row"><span>Forbidden catalog</span><span class="status fail">blocked</span></div>
+    <p class="muted" style="margin-top:10px;">Price must match Shopify. Link must be shop.presela.com. Headlines contain the price. No banned claims.</p>
   </div>
 </div>
 
@@ -209,22 +117,30 @@ Seed Calendar,1,V2,Gift Mom,The Gift That Grows,video,media/seed_v2.mp4,"The gif
 
 <script>
 function show(id) {
-  ['check','launch','enhance','rules'].forEach(x => {
-    document.getElementById(x).classList.toggle('hidden', x !== id);
-  });
-  document.querySelectorAll('.tab').forEach((t,i) => {
-    const ids = ['check','launch','enhance','rules'];
-    t.classList.toggle('active', ids[i] === id);
-  });
-  document.querySelectorAll('nav div').forEach((n,i) => {
-    const ids = ['check','launch','enhance','rules'];
-    n.classList.toggle('active', ids[i] === id);
-  });
+  ['check','launch','enhance','rules'].forEach(x => document.getElementById(x).classList.toggle('hidden', x !== id));
+  document.querySelectorAll('.tab').forEach((t,i) => t.classList.toggle('active', ['check','launch','enhance','rules'][i] === id));
+  document.querySelectorAll('nav div').forEach((n,i) => n.classList.toggle('active', ['check','launch','enhance','rules'][i] === id));
 }
-function checkSheet() {
-  const text = document.getElementById('sheet').value.trim();
+function serverUrl() {
+  return (document.getElementById('server').value || '').replace(/\/$/, '');
+}
+async function ping() {
+  const el = document.getElementById('ping-status');
+  const badge = document.getElementById('conn');
+  try {
+    const r = await fetch(serverUrl() + '/health');
+    const j = await r.json();
+    el.textContent = j.ok ? 'Connected. Server is up. Everything still creates PAUSED.' : 'Unexpected response';
+    badge.textContent = 'connected';
+    badge.style.background = '#1a3a2a';
+  } catch (e) {
+    el.textContent = 'Cannot reach server. Run python cli.py serve on the computer and use its LAN IP.';
+    badge.textContent = 'offline';
+  }
+}
+function localCheck(text) {
   const lines = text.split('\n').filter(l => l.trim());
-  if (lines.length < 2) { alert('Need a header and at least one row'); return; }
+  if (lines.length < 2) return [];
   const headers = lines[0].split(',').map(h => h.trim());
   const results = [];
   for (let i = 1; i < lines.length; i++) {
@@ -239,10 +155,34 @@ function checkSheet() {
     if (row.daily_budget && Number(row.daily_budget) > 25) reasons.push('over $25');
     results.push({ name: (row.product || 'row') + ' | ' + (row.ad_code || ''), ok: reasons.length === 0, reasons });
   }
+  return results;
+}
+async function checkSheet() {
+  const text = document.getElementById('sheet').value.trim();
+  let results = localCheck(text);
+  try {
+    const r = await fetch(serverUrl() + '/check', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({csv: text}) });
+    const j = await r.json();
+    if (j.results) results = j.results;
+  } catch (e) { /* local only */ }
   document.getElementById('result-list').innerHTML = results.map(r =>
-    `<div class="row"><span>${r.name}</span><span class="status ${r.ok ? 'pass' : 'fail'}">${r.ok ? 'PASS' : r.reasons.join(', ')}</span></div>`
-  ).join('');
+    `<div class="row"><span>${r.name}</span><span class="status ${r.ok ? 'pass' : 'fail'}">${r.ok ? 'PASS' : (r.reasons || []).join(', ')}</span></div>`
+  ).join('') || '<p class="muted">No rows</p>';
   document.getElementById('results').style.display = 'block';
+}
+async function launchPaused() {
+  const el = document.getElementById('launch-status');
+  const confirm = document.getElementById('confirm').value.trim();
+  if (confirm !== 'YES') { el.textContent = 'Type YES exactly.'; return; }
+  const text = document.getElementById('sheet').value;
+  el.textContent = 'Creating paused ads...';
+  try {
+    const r = await fetch(serverUrl() + '/launch', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({csv: text, confirm: 'YES'}) });
+    const j = await r.json();
+    el.textContent = j.ok ? 'Created PAUSED. Review in Ads Manager before turning on.' : (j.error || 'Failed');
+  } catch (e) {
+    el.textContent = 'Server not reachable. Start python cli.py serve on the computer.';
+  }
 }
 </script>
 </body>
