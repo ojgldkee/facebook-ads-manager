@@ -233,7 +233,26 @@ class LaunchHandler(BaseHTTPRequestHandler):
         if path == "/health":
             self._send(200, {"ok": True, "paused_only": True})
             return
+        if path == "/campaigns":
+            self._handle_list("campaigns")
+            return
+        if path == "/ads":
+            self._handle_list("ads")
+            return
         self._send(404, {"error": "not found"})
+
+    def _handle_list(self, kind: str) -> None:
+        try:
+            cfg = load_config()
+            require_secret(cfg, "meta_access_token")
+            client = MetaClient(cfg, ROOT / "logs" / "api_audit.jsonl")
+            if kind == "campaigns":
+                items = client.list_campaigns()
+            else:
+                items = client.list_ads()
+            self._send(200, {"ok": True, kind: items})
+        except (ConfigError, SafetyError) as exc:
+            self._send(400, {"error": str(exc)})
 
     def do_POST(self):
         path = urlparse(self.path).path
