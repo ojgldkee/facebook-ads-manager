@@ -169,16 +169,14 @@ GitHub Actions: `.github/workflows/daily-report.yml` (15:00 UTC, 7:00am Pacific 
 
 ## Mobile launch desk (GitHub Pages)
 
-A phone-friendly preflight desk for this ads launcher lives in `docs/index.html`.
+A phone-friendly preflight desk for this ads launcher is at the root (`index.html`) and also in `docs/index.html`.
 
-- Paste a CSV sheet and run the same basic rules (price, link, CTA, budget cap).
+- Paste a CSV sheet and run the basic rules (price, link, CTA, budget cap).
 - Shows the forced OPT_OUT enhancement list.
 - Shows the safety rules (paused only, type YES, no live edits, no deletes).
 - Does **not** contain tokens and does **not** create ads. Real launches still run on your computer with `python cli.py launch`.
 
-Enable GitHub Pages: **Settings → Pages → Source: Deploy from a branch → Branch: main / docs**.
-
-Page: `https://ojgldkee.github.io/facebook-ads-manager/`
+GitHub Pages source: **main** branch (root). The page is at `https://ojgldkee.github.io/facebook-ads-manager/`.
 
 ## Tests
 
@@ -192,6 +190,7 @@ The live enhancement test is skipped unless `RUN_LIVE_ADS_TEST=1`.
 
 ```
 cli.py
+index.html               # mobile ads launch desk (root)
 config/defaults.yaml
 sheets/launch_template.csv
 sheets/examples/seed_calendar_test1.csv
@@ -205,7 +204,7 @@ src/enhancements.py
 src/launcher.py
 src/reporter.py
 src/guard.py
-docs/index.html          # mobile ads launch desk
+docs/index.html          # same desk
 tests/
 ```
 
