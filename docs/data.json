@@ -1,0 +1,29 @@
+{
+  "period": "7D",
+  "label": "7D · Oct 27 – Nov 2",
+  "net_profit": 70987,
+  "profit_change_pct": 5.1,
+  "margin": 30.5,
+  "margin_excl_wtc": 20.5,
+  "after_tax": 43672,
+  "tax_amount": 27315,
+  "tax_pct": 38.5,
+  "revenue": 233126,
+  "revenue_change_pct": 0.6,
+  "orders": 1045,
+  "expenses": 162139,
+  "expenses_pct": 69.6,
+  "refunds": 5406,
+  "refund_orders": 57,
+  "best_day": {"date": "Oct 31", "revenue": 79154},
+  "days": [
+    {"date": "Oct 27", "revenue": 28500, "profit": 4200},
+    {"date": "Oct 28", "revenue": 31200, "profit": 5100},
+    {"date": "Oct 29", "revenue": 34800, "profit": 6800},
+    {"date": "Oct 30", "revenue": 29100, "profit": 3900},
+    {"date": "Oct 31", "revenue": 79154, "profit": 42800},
+    {"date": "Nov 1", "revenue": 21400, "profit": 6200},
+    {"date": "Nov 2", "revenue": 8972, "profit": 1987}
+  ],
+  "note": "Sample data. Run `python cli.py report --html` once tokens are ready to replace with real numbers."
+}
