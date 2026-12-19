@@ -3,47 +3,189 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Presela Ads Manager</title>
+<meta name="theme-color" content="#0a0a0a">
+<title>Presela Ads</title>
 <style>
   :root {
-    --bg: #0a0a0a;
-    --card: #141414;
-    --border: #262626;
-    --text: #f5f5f5;
-    --muted: #888;
+    --bg: #0c0c0c;
+    --card: #161616;
+    --border: #2a2a2a;
+    --text: #f4f4f4;
+    --muted: #9a9a9a;
     --green: #3dd68c;
-    --red: #ff5c5c;
+    --red: #ff6b6b;
     --orange: #f5a623;
+    --radius: 16px;
   }
-  * { box-sizing: border-box; }
-  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 80px; }
-  header { padding: 18px 16px 10px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
-  header h1 { margin: 0; font-size: 18px; font-weight: 600; }
-  .badge { background: #1a2a1a; color: var(--green); border: 1px solid #2a4a2a; border-radius: 20px; padding: 4px 10px; font-size: 11px; font-weight: 600; }
-  .tabs { display: flex; gap: 4px; padding: 10px 16px 0; overflow-x: auto; }
-  .tab { flex-shrink: 0; padding: 8px 14px; border-radius: 20px; color: var(--muted); font-size: 14px; }
-  .tab.active { background: #1e1e1e; color: var(--text); border: 1px solid var(--border); }
-  .card { margin: 12px 16px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; }
-  .card h2 { margin: 0 0 12px; font-size: 15px; font-weight: 600; }
-  .muted { color: var(--muted); font-size: 13px; line-height: 1.45; }
-  input, textarea { width: 100%; background: #0e0e0e; border: 1px solid var(--border); border-radius: 12px; color: var(--text); padding: 12px; font-size: 14px; margin: 8px 0; }
-  textarea { min-height: 120px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; resize: vertical; }
-  button { background: #1e1e1e; border: 1px solid var(--border); color: var(--text); border-radius: 12px; padding: 12px; font-size: 14px; width: 100%; margin-top: 6px; }
-  button.primary { background: #1a3a2a; border-color: #2a5a3a; color: var(--green); }
-  .row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #222; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 88px;
+    -webkit-font-smoothing: antialiased;
+  }
+  header {
+    padding: 20px 16px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 650;
+    letter-spacing: -0.4px;
+  }
+  .badge {
+    background: #1c2a1c;
+    color: var(--green);
+    border: 1px solid #2d4a2d;
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .tabs {
+    display: flex;
+    gap: 6px;
+    padding: 4px 16px 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex-shrink: 0;
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .tab.active {
+    background: #1f1f1f;
+    color: var(--text);
+    border: 1px solid #333;
+  }
+  .card {
+    margin: 10px 16px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 16px;
+  }
+  .card h2 {
+    margin: 0 0 6px;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .sub {
+    color: var(--muted);
+    font-size: 13.5px;
+    line-height: 1.45;
+    margin: 0 0 14px;
+  }
+  input, textarea {
+    width: 100%;
+    background: #111;
+    border: 1px solid #2e2e2e;
+    border-radius: 12px;
+    color: var(--text);
+    padding: 14px 12px;
+    font-size: 15px;
+    margin: 6px 0;
+    outline: none;
+  }
+  input:focus, textarea:focus { border-color: #3a3a3a; }
+  textarea {
+    min-height: 130px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px;
+    line-height: 1.4;
+    resize: vertical;
+  }
+  button {
+    background: #1f1f1f;
+    border: 1px solid #333;
+    color: var(--text);
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 15px;
+    font-weight: 550;
+    width: 100%;
+    margin-top: 8px;
+  }
+  button.primary {
+    background: #1a3326;
+    border-color: #2a5a40;
+    color: var(--green);
+  }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 0;
+    border-bottom: 1px solid #242424;
+    font-size: 14.5px;
+  }
   .row:last-child { border-bottom: none; }
-  .status { font-size: 11px; padding: 4px 8px; border-radius: 10px; font-weight: 600; }
-  .pass { background: #1a3a2a; color: var(--green); }
-  .fail { background: #3a1a1a; color: var(--red); }
-  .warn { background: #3a2a1a; color: var(--orange); }
-  .enh { display: flex; justify-content: space-between; padding: 8px 0; font-size: 13px; }
-  .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; margin-right: 6px; background: var(--green); }
-  nav { position: fixed; bottom: 0; left: 0; right: 0; background: #0f0f0f; border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 0 18px; font-size: 11px; color: var(--muted); }
-  nav div { text-align: center; }
+  .status {
+    font-size: 12px;
+    padding: 4px 9px;
+    border-radius: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .pass { background: #1a3326; color: var(--green); }
+  .fail { background: #3a1f1f; color: var(--red); }
+  .warn { background: #3a2f1a; color: var(--orange); }
+  .enh {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    font-size: 14px;
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 8px;
+    background: var(--green);
+  }
+  nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #111;
+    border-top: 1px solid #262626;
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0 22px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  nav div { text-align: center; min-width: 60px; }
   nav .active { color: var(--green); }
-  nav .icon { font-size: 20px; }
+  nav .icon { font-size: 22px; margin-bottom: 2px; }
   .hidden { display: none; }
-  #conn { font-size: 12px; }
+  .status-line {
+    font-size: 13.5px;
+    color: var(--muted);
+    margin-top: 10px;
+    min-height: 18px;
+  }
+  code {
+    background: #222;
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-size: 12.5px;
+  }
 </style>
 </head>
 <body>
@@ -62,31 +204,34 @@
 <div id="check">
   <div class="card">
     <h2>Preflight sheet</h2>
-    <p class="muted">Runs locally. If the computer server is on, it also runs the full Python rules.</p>
+    <p class="sub">Paste a CSV. Checks product, price, shop.presela.com link, SHOP_NOW, and $25 cap. Runs full rules if the computer server is on.</p>
     <textarea id="sheet">product,test,ad_code,angle,hook,format,media_file,primary_text_1,headline_1,link,price_in_ad,cta,daily_budget,allow_urgency
 Seed Calendar,1,V2,Gift Mom,The Gift That Grows,video,media/seed_v2.mp4,"The gift that grows. $19.","The Gift That Grows — $19",https://shop.presela.com/products/seed-calendar,19,SHOP_NOW,25,no</textarea>
     <button class="primary" onclick="checkSheet()">Run checks</button>
   </div>
-  <div class="card" id="results" style="display:none;"><h2>Results</h2><div id="result-list"></div></div>
+  <div class="card" id="results" style="display:none;">
+    <h2>Results</h2>
+    <div id="result-list"></div>
+  </div>
 </div>
 
 <div id="launch" class="hidden">
   <div class="card">
-    <h2>Create paused ads from phone</h2>
-    <p class="muted">On your computer run <code>python cli.py serve</code>. Then put its address here (same Wi-Fi).</p>
+    <h2>Create paused ads</h2>
+    <p class="sub">On your computer run <code>python cli.py serve</code>, then enter its address. Everything is created PAUSED.</p>
     <input id="server" placeholder="http://192.168.1.50:8787" value="http://127.0.0.1:8787">
     <button onclick="ping()">Test connection</button>
-    <p class="muted" id="ping-status"></p>
-    <input id="confirm" placeholder="Type YES to create paused ads">
+    <div class="status-line" id="ping-status"></div>
+    <input id="confirm" placeholder="Type YES to create paused ads" autocomplete="off">
     <button class="primary" onclick="launchPaused()">Create paused ads</button>
-    <p class="muted" id="launch-status"></p>
+    <div class="status-line" id="launch-status"></div>
   </div>
 </div>
 
 <div id="enhance" class="hidden">
   <div class="card">
     <h2>Advantage+ enhancements</h2>
-    <p class="muted">Forced OPT_OUT on every creative. Verified after create. If any stay enrolled the ad stays paused.</p>
+    <p class="sub">Forced OPT_OUT on every creative. Verified after create. If any stay enrolled the ad stays paused.</p>
     <div class="enh"><span><span class="dot"></span>image_animation</span><span class="muted">OPT_OUT</span></div>
     <div class="enh"><span><span class="dot"></span>text_optimizations</span><span class="muted">OPT_OUT</span></div>
     <div class="enh"><span><span class="dot"></span>product_extensions</span><span class="muted">OPT_OUT</span></div>
@@ -104,7 +249,7 @@ Seed Calendar,1,V2,Gift Mom,The Gift That Grows,video,media/seed_v2.mp4,"The gif
     <div class="row"><span>Deletes</span><span class="status fail">never</span></div>
     <div class="row"><span>Budget raises</span><span class="status fail">never</span></div>
     <div class="row"><span>Forbidden catalog</span><span class="status fail">blocked</span></div>
-    <p class="muted" style="margin-top:10px;">Price must match Shopify. Link must be shop.presela.com. Headlines contain the price. No banned claims.</p>
+    <p class="sub" style="margin-top:14px; margin-bottom:0;">Price must match Shopify. Link must be shop.presela.com. Headlines contain the price. No banned claims.</p>
   </div>
 </div>
 
@@ -117,9 +262,15 @@ Seed Calendar,1,V2,Gift Mom,The Gift That Grows,video,media/seed_v2.mp4,"The gif
 
 <script>
 function show(id) {
-  ['check','launch','enhance','rules'].forEach(x => document.getElementById(x).classList.toggle('hidden', x !== id));
-  document.querySelectorAll('.tab').forEach((t,i) => t.classList.toggle('active', ['check','launch','enhance','rules'][i] === id));
-  document.querySelectorAll('nav div').forEach((n,i) => n.classList.toggle('active', ['check','launch','enhance','rules'][i] === id));
+  ['check','launch','enhance','rules'].forEach(x => {
+    document.getElementById(x).classList.toggle('hidden', x !== id);
+  });
+  document.querySelectorAll('.tab').forEach((t, i) => {
+    t.classList.toggle('active', ['check','launch','enhance','rules'][i] === id);
+  });
+  document.querySelectorAll('nav div').forEach((n, i) => {
+    n.classList.toggle('active', ['check','launch','enhance','rules'][i] === id);
+  });
 }
 function serverUrl() {
   return (document.getElementById('server').value || '').replace(/\/$/, '');
@@ -127,15 +278,17 @@ function serverUrl() {
 async function ping() {
   const el = document.getElementById('ping-status');
   const badge = document.getElementById('conn');
+  el.textContent = 'Checking...';
   try {
     const r = await fetch(serverUrl() + '/health');
     const j = await r.json();
-    el.textContent = j.ok ? 'Connected. Server is up. Everything still creates PAUSED.' : 'Unexpected response';
+    el.textContent = j.ok ? 'Connected. Server is up. Ads are still created paused.' : 'Unexpected response';
     badge.textContent = 'connected';
-    badge.style.background = '#1a3a2a';
+    badge.style.background = '#1a3326';
   } catch (e) {
-    el.textContent = 'Cannot reach server. Run python cli.py serve on the computer and use its LAN IP.';
+    el.textContent = 'Cannot reach server. Start python cli.py serve on the computer and use its Wi-Fi IP.';
     badge.textContent = 'offline';
+    badge.style.background = '#1c2a1c';
   }
 }
 function localCheck(text) {
@@ -161,25 +314,36 @@ async function checkSheet() {
   const text = document.getElementById('sheet').value.trim();
   let results = localCheck(text);
   try {
-    const r = await fetch(serverUrl() + '/check', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({csv: text}) });
+    const r = await fetch(serverUrl() + '/check', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ csv: text })
+    });
     const j = await r.json();
     if (j.results) results = j.results;
-  } catch (e) { /* local only */ }
+  } catch (e) {}
   document.getElementById('result-list').innerHTML = results.map(r =>
     `<div class="row"><span>${r.name}</span><span class="status ${r.ok ? 'pass' : 'fail'}">${r.ok ? 'PASS' : (r.reasons || []).join(', ')}</span></div>`
-  ).join('') || '<p class="muted">No rows</p>';
+  ).join('') || '<p class="sub">No rows</p>';
   document.getElementById('results').style.display = 'block';
 }
 async function launchPaused() {
   const el = document.getElementById('launch-status');
   const confirm = document.getElementById('confirm').value.trim();
-  if (confirm !== 'YES') { el.textContent = 'Type YES exactly.'; return; }
+  if (confirm !== 'YES') {
+    el.textContent = 'Type YES exactly.';
+    return;
+  }
   const text = document.getElementById('sheet').value;
   el.textContent = 'Creating paused ads...';
   try {
-    const r = await fetch(serverUrl() + '/launch', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({csv: text, confirm: 'YES'}) });
+    const r = await fetch(serverUrl() + '/launch', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ csv: text, confirm: 'YES' })
+    });
     const j = await r.json();
-    el.textContent = j.ok ? 'Created PAUSED. Review in Ads Manager before turning on.' : (j.error || 'Failed');
+    el.textContent = j.ok ? 'Created PAUSED. Review in Ads Manager before turning anything on.' : (j.error || 'Failed');
   } catch (e) {
     el.textContent = 'Server not reachable. Start python cli.py serve on the computer.';
   }
