@@ -13,7 +13,7 @@ from src.config import ROOT, ConfigError, load_config, require_secret
 from src.guard import GuardError, run_guard, veto
 from src.launcher import LaunchBlocked, http_link_check, launch, run_checks, shopify_price_lookup
 from src.meta_client import MetaClient, SafetyError
-from src.reporter import build_report, format_report, post_webhook, previous_day
+from src.reporter import build_report, format_report, post_webhook, previous_day, write_dashboard_json
 from src.rules import batch_ok, format_table
 from src.sheet_loader import SheetError, load_sheet
 from src.shopify_client import ShopifyError, day_bounds
@@ -149,6 +149,10 @@ def cmd_report(args: argparse.Namespace) -> int:
         return 2
     text = format_report(report)
     print(text)
+    if args.html:
+        path = write_dashboard_json(report)
+        print(f"\nWrote mobile dashboard data to {path}")
+        print("Push docs/data.json to GitHub to update the live page.")
     post_webhook(cfg["secrets"].get("alert_webhook_url", ""), text)
     return 0
 
@@ -224,6 +228,7 @@ def main(argv: list[str] | None = None) -> int:
 
     report = sub.add_parser("report", help="daily performance report")
     report.add_argument("--date", default="yesterday")
+    report.add_argument("--html", action="store_true", help="write mobile dashboard JSON to docs/data.json")
     report.set_defaults(func=cmd_report)
 
     guard = sub.add_parser("guard", help="stop-loss. Pause only, and only after the veto window.")
