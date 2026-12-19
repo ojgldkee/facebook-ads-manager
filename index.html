@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Presela Ads</title>
+<style>
+  :root {
+    --bg: #0b0b0b;
+    --card: #161616;
+    --border: #2a2a2a;
+    --text: #f0f0f0;
+    --muted: #8a8a8a;
+    --green: #3dd68c;
+    --red: #ff5a5a;
+    --orange: #f5a623;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 72px;
+  }
+  header {
+    padding: 16px 18px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  header h1 { margin: 0; font-size: 20px; font-weight: 600; }
+  .badge {
+    background: #222;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 4px 10px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .card {
+    margin: 12px 16px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .card h2 { margin: 0 0 10px; font-size: 16px; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #222;
+  }
+  .row:last-child { border-bottom: none; }
+  .status {
+    font-size: 12px;
+    padding: 3px 8px;
+    border-radius: 12px;
+  }
+  .pass { background: #1a3a2a; color: var(--green); }
+  .fail { background: #3a1a1a; color: var(--red); }
+  .warn { background: #3a2a1a; color: var(--orange); }
+  textarea {
+    width: 100%;
+    min-height: 120px;
+    background: #111;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    padding: 10px;
+    font-size: 13px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    resize: vertical;
+  }
+  button {
+    background: #222;
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 14px;
+    margin-top: 8px;
+    width: 100%;
+  }
+  button.primary { background: #1a3a2a; border-color: #2a5a3a; color: var(--green); }
+  .enhancement {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    font-size: 13px;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+  .dot.green { background: var(--green); }
+  .dot.orange { background: var(--orange); }
+  nav {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: #111;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0 16px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  nav div { text-align: center; }
+  nav .active { color: var(--green); }
+  nav .icon { font-size: 18px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Presela Ads</h1>
+  <span class="badge">PAUSED ONLY</span>
+</header>
+
+<div class="card">
+  <h2>Launch Desk</h2>
+  <p class="muted">Paste a sheet or use the seed. Everything is created paused. Advantage+ enhancements are forced OPT_OUT.</p>
+  <textarea id="sheet" placeholder="product,test,ad_code,angle,hook,format,media_file,primary_text_1,...">product,test,ad_code,angle,hook,format,media_file,primary_text_1,headline_1,link,price_in_ad,cta,daily_budget,allow_urgency
+Seed Calendar,1,V2,Gift Mom,The Gift That Grows,video,media/seed_v2.mp4,"The gift that grows. $19.","The Gift That Grows — $19",https://shop.presela.com/products/seed-calendar,19,SHOP_NOW,25,no</textarea>
+  <button class="primary" onclick="checkSheet()">Check rules</button>
+</div>
+
+<div class="card" id="results" style="display:none;">
+  <h2>Preflight</h2>
+  <div id="result-list"></div>
+</div>
+
+<div class="card">
+  <h2>Enhancements (forced OPT_OUT)</h2>
+  <div class="enhancement"><span><span class="dot green"></span>image_animation</span><span class="muted">OPT_OUT</span></div>
+  <div class="enhancement"><span><span class="dot green"></span>text_optimizations</span><span class="muted">OPT_OUT</span></div>
+  <div class="enhancement"><span><span class="dot green"></span>product_extensions</span><span class="muted">OPT_OUT</span></div>
+  <div class="enhancement"><span><span class="dot green"></span>music (audios: [])</span><span class="muted">OFF</span></div>
+  <p class="muted" style="margin-top:8px;">Verified on create. If any stay enrolled the ad stays paused.</p>
+</div>
+
+<div class="card">
+  <h2>Safety</h2>
+  <div class="row"><span>Created status</span><span class="status pass">PAUSED</span></div>
+  <div class="row"><span>Activation</span><span class="status warn">type YES</span></div>
+  <div class="row"><span>Live creative edits</span><span class="status fail">blocked</span></div>
+  <div class="row"><span>Deletes</span><span class="status fail">blocked</span></div>
+  <div class="row"><span>Budget raises</span><span class="status fail">blocked</span></div>
+</div>
+
+<div class="card">
+  <h2>How to launch for real</h2>
+  <p class="muted">This page is a mobile preflight desk. Actual creation still runs on your computer:</p>
+  <p class="muted" style="font-family:monospace; font-size:12px;">python cli.py check sheets/examples/seed_calendar_test1.csv<br>python cli.py launch sheets/examples/seed_calendar_test1.csv</p>
+  <p class="muted">Tokens stay in .env on the machine. Nothing is sent from the browser.</p>
+</div>
+
+<nav>
+  <div class="active"><div class="icon">✓</div>Check</div>
+  <div><div class="icon">+</div>Launch</div>
+  <div><div class="icon">⚡</div>Enhance</div>
+  <div><div class="icon">⚙</div>Rules</div>
+</nav>
+
+<script>
+function checkSheet() {
+  const text = document.getElementById('sheet').value.trim();
+  const lines = text.split('\n').filter(l => l.trim());
+  if (lines.length < 2) {
+    alert('Need a header + at least one row');
+    return;
+  }
+  const headers = lines[0].split(',').map(h => h.trim());
+  const results = [];
+  for (let i = 1; i < lines.length; i++) {
+    const cols = lines[i].split(',');
+    const row = {};
+    headers.forEach((h, idx) => row[h] = (cols[idx] || '').trim());
+    const reasons = [];
+    if (!row.product) reasons.push('missing product');
+    if (!row.price_in_ad) reasons.push('missing price');
+    if (row.link && !row.link.startsWith('https://shop.presela.com')) reasons.push('link must be shop.presela.com');
+    if (row.cta && row.cta !== 'SHOP_NOW') reasons.push('CTA must be SHOP_NOW');
+    if (row.daily_budget && Number(row.daily_budget) > 25) reasons.push('budget > $25');
+    results.push({
+      name: (row.product || 'row') + ' | ' + (row.ad_code || ''),
+      ok: reasons.length === 0,
+      reasons
+    });
+  }
+  const list = document.getElementById('result-list');
+  list.innerHTML = results.map(r =>
+    `<div class="row"><span>${r.name}</span><span class="status ${r.ok ? 'pass' : 'fail'}">${r.ok ? 'PASS' : r.reasons.join(', ')}</span></div>`
+  ).join('');
+  document.getElementById('results').style.display = 'block';
+}
+</script>
+</body>
+</html>
