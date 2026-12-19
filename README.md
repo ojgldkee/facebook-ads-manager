@@ -11,6 +11,7 @@ python cli.py check  sheets/examples/seed_calendar_test1.csv
 python cli.py launch sheets/examples/seed_calendar_test1.csv
 python cli.py launch sheets/examples/seed_calendar_test1.csv --activate   # type YES
 python cli.py report --date yesterday
+python cli.py report --date yesterday --html          # also writes mobile dashboard data
 python cli.py guard
 python cli.py veto <action_id>
 python cli.py whoami
@@ -167,6 +168,24 @@ The guard only pauses, and it will not pause an ad, ad set, or campaign at or ab
 
 GitHub Actions: `.github/workflows/daily-report.yml` (15:00 UTC, 7:00am Pacific in winter) and `hourly-guard.yml`. Add the same names as repo secrets. Actions will not run until you do.
 
+## Mobile profit dashboard (GitHub Pages)
+
+A dark, phone-friendly profit view lives in `docs/`. It matches the style of a typical e-commerce profit tracker (big net-profit number, revenue / expenses / refunds, line chart).
+
+1. Enable GitHub Pages: repo **Settings → Pages → Source: Deploy from a branch → Branch: main / docs**.
+2. The page will be at `https://ojgldkee.github.io/facebook-ads-manager/`.
+3. It ships with sample data so it looks finished immediately.
+4. Once your Meta + Shopify tokens are working, refresh the numbers with:
+   ```bash
+   python cli.py report --date yesterday --html
+   git add docs/data.json
+   git commit -m "Update dashboard"
+   git push
+   ```
+   The live page updates a minute or two later.
+
+The page is static and contains no tokens.
+
 ## Tests
 
 ```bash
@@ -192,6 +211,8 @@ src/enhancements.py
 src/launcher.py
 src/reporter.py
 src/guard.py
+docs/index.html          # mobile dashboard
+docs/data.json           # dashboard numbers
 tests/
 ```
 
