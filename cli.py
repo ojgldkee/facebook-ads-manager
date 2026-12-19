@@ -7,7 +7,10 @@ Everything is created PAUSED. Activation requires typing YES.
 from __future__ import annotations
 
 import argparse
+import json
 import sys
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import urlparse
 
 from src.config import ROOT, ConfigError, load_config, require_secret
 from src.guard import GuardError, run_guard, veto
@@ -149,10 +152,9 @@ def cmd_report(args: argparse.Namespace) -> int:
         return 2
     text = format_report(report)
     print(text)
-    if args.html:
+    if getattr(args, "html", False):
         path = write_dashboard_json(report)
         print(f"\nWrote mobile dashboard data to {path}")
-        print("Push docs/data.json to GitHub to update the live page.")
     post_webhook(cfg["secrets"].get("alert_webhook_url", ""), text)
     return 0
 
@@ -202,9 +204,125 @@ def cmd_whoami(_args: argparse.Namespace) -> int:
         return 2
     print(f"Ad account {info.get('name')}  {cfg['account']['ad_account_id']}")
     print(f"Timezone {info.get('timezone_name')}  currency {info.get('currency')}")
-    print(f"Page id {found.get('page_id') or '(not found — check the page name and token)'}")
+    print(f"Page id {found.get('page_id') or '(not found)'}")
     print(f"Instagram user id {found.get('ig_user_id') or '(not found)'}")
     print("Put the page id and Instagram id in .env as META_PAGE_ID and META_IG_USER_ID.")
+    return 0
+
+
+class LaunchHandler(BaseHTTPRequestHandler):
+    def _send(self, code: int, body: dict) -> None:
+        data = json.dumps(body).encode()
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def do_OPTIONS(self):
+        self.send_response(204)
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.end_headers()
+
+    def do_GET(self):
+        path = urlparse(self.path).path
+        if path == "/health":
+            self._send(200, {"ok": True, "paused_only": True})
+            return
+        self._send(404, {"error": "not found"})
+
+    def do_POST(self):
+        path = urlparse(self.path).path
+        length = int(self.headers.get("Content-Length") or 0)
+        raw = self.rfile.read(length) if length else b"{}"
+        try:
+            payload = json.loads(raw.decode() or "{}")
+        except json.JSONDecodeError:
+            self._send(400, {"error": "bad json"})
+            return
+        if path == "/check":
+            self._handle_check(payload)
+            return
+        if path == "/launch":
+            self._handle_launch(payload)
+            return
+        self._send(404, {"error": "not found"})
+
+    def _handle_check(self, payload: dict) -> None:
+        text = payload.get("csv") or ""
+        if not text.strip():
+            self._send(400, {"error": "csv required"})
+            return
+        tmp = ROOT / "sheets" / "_phone_upload.csv"
+        tmp.write_text(text, encoding="utf-8")
+        try:
+            rows = load_sheet(tmp)
+        except SheetError as exc:
+            self._send(400, {"error": str(exc)})
+            return
+        cfg = load_config()
+        prices = shopify_price_lookup(cfg) if cfg["secrets"].get("shopify_admin_token") else (lambda _h: (None, None))
+        results = run_checks(rows, cfg, prices, http_link_check, ROOT, False)
+        self._send(200, {
+            "ok": batch_ok(results),
+            "results": [
+                {"name": r.get("name"), "ok": r.get("ok"), "reasons": r.get("reasons") or []}
+                for r in results
+            ],
+        })
+
+    def _handle_launch(self, payload: dict) -> None:
+        text = payload.get("csv") or ""
+        confirm = (payload.get("confirm") or "").strip()
+        if confirm != "YES":
+            self._send(400, {"error": "type YES to create paused ads"})
+            return
+        tmp = ROOT / "sheets" / "_phone_upload.csv"
+        tmp.write_text(text, encoding="utf-8")
+        try:
+            rows = load_sheet(tmp)
+        except SheetError as exc:
+            self._send(400, {"error": str(exc)})
+            return
+        cfg = load_config()
+        try:
+            require_secret(cfg, "meta_access_token")
+            require_secret(cfg, "shopify_admin_token")
+        except ConfigError as exc:
+            self._send(400, {"error": str(exc)})
+            return
+        results = run_checks(rows, cfg, shopify_price_lookup(cfg), http_link_check, ROOT, False)
+        if not batch_ok(results):
+            self._send(400, {"error": "rules failed", "results": results})
+            return
+        audit = ROOT / "logs" / "api_audit.jsonl"
+        try:
+            client = MetaClient(cfg, audit)
+            summary = launch(rows, results, cfg, client, ROOT, reuse_existing=True, activate=False)
+        except (LaunchBlocked, SafetyError, ConfigError) as exc:
+            self._send(400, {"error": str(exc)})
+            return
+        self._send(200, {"ok": True, "summary": summary, "note": "created PAUSED"})
+
+    def log_message(self, fmt, *args):
+        print(f"[serve] {self.address_string()} {fmt % args}")
+
+
+def cmd_serve(args: argparse.Namespace) -> int:
+    host = args.host
+    port = args.port
+    server = ThreadingHTTPServer((host, port), LaunchHandler)
+    print(f"Presela ads server on http://{host}:{port}")
+    print("From your phone (same Wi-Fi), set the server URL in the page to this address.")
+    print("Everything is still created PAUSED. Activation is never automatic.")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("\nStopped.")
     return 0
 
 
@@ -228,7 +346,7 @@ def main(argv: list[str] | None = None) -> int:
 
     report = sub.add_parser("report", help="daily performance report")
     report.add_argument("--date", default="yesterday")
-    report.add_argument("--html", action="store_true", help="write mobile dashboard JSON to docs/data.json")
+    report.add_argument("--html", action="store_true")
     report.set_defaults(func=cmd_report)
 
     guard = sub.add_parser("guard", help="stop-loss. Pause only, and only after the veto window.")
@@ -241,6 +359,11 @@ def main(argv: list[str] | None = None) -> int:
 
     who = sub.add_parser("whoami", help="print account timezone, page id, and Instagram id")
     who.set_defaults(func=cmd_whoami)
+
+    serve = sub.add_parser("serve", help="local server so the phone can check and launch paused ads")
+    serve.add_argument("--host", default="0.0.0.0")
+    serve.add_argument("--port", type=int, default=8787)
+    serve.set_defaults(func=cmd_serve)
 
     args = parser.parse_args(argv)
     return args.func(args)
