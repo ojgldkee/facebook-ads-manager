@@ -142,6 +142,34 @@ class MetaClient:
         )
         return _export(result)
 
+    def list_campaigns(self, limit: int = 50) -> list[dict]:
+        """Read-only list of campaigns with status and effective status."""
+        params = {
+            "fields": "id,name,status,effective_status,objective,daily_budget,lifetime_budget",
+            "limit": limit,
+        }
+        result = self._retry(
+            "list campaigns",
+            params,
+            lambda: self.api.call("GET", (self.account_id, "campaigns"), params=params),
+        )
+        exported = _export(result)
+        return exported.get("data") if isinstance(exported, dict) else []
+
+    def list_ads(self, limit: int = 100) -> list[dict]:
+        """Read-only list of ads with campaign and ad set names."""
+        params = {
+            "fields": "id,name,status,effective_status,campaign{id,name},adset{id,name}",
+            "limit": limit,
+        }
+        result = self._retry(
+            "list ads",
+            params,
+            lambda: self.api.call("GET", (self.account_id, "ads"), params=params),
+        )
+        exported = _export(result)
+        return exported.get("data") if isinstance(exported, dict) else []
+
     def lookup_page_and_instagram(self) -> dict[str, Any]:
         """Find Shop Presela and @preselaofficial. Does not write."""
         pages = self._retry(
