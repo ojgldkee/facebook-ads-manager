@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Presela Desk</title>
+<style>
+  :root {
+    --bg: #0f0f0f;
+    --card: #1a1a1a;
+    --border: #2a2a2a;
+    --text: #f5f5f5;
+    --muted: #9a9a9a;
+    --green: #3dd68c;
+    --orange: #f5a623;
+    --gray-line: #6b6b6b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 80px;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 18px 8px;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 600;
+  }
+  .icons { display: flex; gap: 16px; color: var(--muted); font-size: 20px; }
+  .overview {
+    margin: 8px 16px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 16px;
+  }
+  .range-row {
+    display: flex;
+    gap: 8px;
+    margin: 12px 16px;
+    align-items: center;
+  }
+  .range-pill {
+    flex: 1;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .icon-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 18px;
+  }
+  .tabs {
+    display: flex;
+    gap: 6px;
+    margin: 0 16px 16px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .tab {
+    flex-shrink: 0;
+    padding: 8px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .tab.active {
+    background: #2a2a2a;
+    color: var(--text);
+    border-color: #3a3a3a;
+  }
+  .card {
+    margin: 0 16px 16px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px 16px 20px;
+  }
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .pill {
+    background: #2a2a2a;
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 13px;
+    color: var(--text);
+  }
+  .big {
+    font-size: 42px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin: 4px 0 8px;
+  }
+  .green { color: var(--green); }
+  .muted { color: var(--muted); font-size: 14px; }
+  .stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .stat .label { font-size: 13px; color: var(--muted); }
+  .stat .value { font-size: 18px; font-weight: 600; margin-top: 2px; }
+  .stat .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 8px;
+  }
+  .chart-header h2 { margin: 0; font-size: 17px; font-weight: 600; }
+  .legend { font-size: 13px; color: var(--muted); }
+  .legend span { margin-left: 12px; }
+  .legend .rev { color: var(--gray-line); }
+  .legend .prof { color: var(--orange); }
+  canvas { width: 100%; height: 200px; margin-top: 8px; }
+  .note {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    margin: 8px 16px 24px;
+  }
+  nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #111;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0 14px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  nav div { text-align: center; }
+  nav .active { color: var(--orange); }
+  nav .icon { font-size: 20px; margin-bottom: 2px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Desk</h1>
+  <div class="icons">
+    <span>&#128276;</span>
+    <span>+</span>
+    <span>&#9776;</span>
+  </div>
+</header>
+
+<div class="overview">
+  <span>Overview</span>
+  <span>&#9662;</span>
+</div>
+
+<div class="range-row">
+  <div class="range-pill" id="range-label">7D · Oct 27 – Nov 2</div>
+  <div class="icon-btn">↻</div>
+  <div class="icon-btn" style="position:relative;">
+    <span style="color:#3dd68c; font-size:8px; position:absolute; top:8px; right:8px;">&#9679;</span>
+    &#9993;
+  </div>
+</div>
+
+<div class="tabs">
+  <div class="tab">Today</div>
+  <div class="tab">Yesterday</div>
+  <div class="tab active">7D</div>
+  <div class="tab">30D</div>
+  <div class="tab">MTD</div>
+  <div class="tab">Last month</div>
+</div>
+
+<div class="card">
+  <div class="toggle-row">
+    <span>Net profit</span>
+    <span class="pill">All</span>
+    <span style="color:var(--muted);">Google Ads only</span>
+  </div>
+  <div class="big" id="net-profit">$70,987</div>
+  <div>
+    <span class="green" id="change">+5.1%</span>
+    <span class="muted"> vs the prior 7 days &nbsp; </span>
+    <span class="muted" id="margin">30.5% margin</span>
+    <span class="muted"> &nbsp; 20.5% excl. WTC</span>
+  </div>
+  <div class="muted" style="margin-top:6px;" id="after-tax">After US taxes $43,672 (−$27,314, 38.5%)</div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="label">Revenue</div>
+      <div class="value" id="revenue">$233,126</div>
+      <div class="sub"><span id="orders">1,045 orders</span> <span class="green">+0.6%</span></div>
+    </div>
+    <div class="stat">
+      <div class="label">Expenses</div>
+      <div class="value" id="expenses">$162,139</div>
+      <div class="sub" id="expenses-pct">69.6% of revenue</div>
+    </div>
+    <div class="stat">
+      <div class="label">Refunds</div>
+      <div class="value" id="refunds">$5,406</div>
+      <div class="sub" id="refund-orders">57 orders</div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="chart-header">
+    <h2>Revenue and profit</h2>
+    <div class="legend">
+      <span class="rev">— Revenue</span>
+      <span class="prof">— Profit</span>
+    </div>
+  </div>
+  <div class="muted" id="chart-sub" style="margin-bottom:4px;">7 days · best day Oct 31 ($79,154)</div>
+  <canvas id="chart"></canvas>
+</div>
+
+<div class="note" id="note">Sample data — run the reporter to replace with real numbers.</div>
+
+<nav>
+  <div><div class="icon">&#128231;</div>Inbox</div>
+  <div class="active"><div class="icon">$</div>Profit</div>
+  <div><div class="icon">&#128737;</div>Disputes</div>
+  <div><div class="icon">&#128101;</div>Customers</div>
+  <div><div class="icon">&#9776;</div>More</div>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+function money(n) {
+  return '$' + Math.round(n).toLocaleString();
+}
+function loadData() {
+  return fetch('data.json')
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .catch(() => ({
+      period: "7D",
+      label: "7D · Oct 27 – Nov 2",
+      net_profit: 70987,
+      profit_change_pct: 5.1,
+      margin: 30.5,
+      after_tax: 43672,
+      tax_amount: 27315,
+      tax_pct: 38.5,
+      revenue: 233126,
+      revenue_change_pct: 0.6,
+      orders: 1045,
+      expenses: 162139,
+      expenses_pct: 69.6,
+      refunds: 5406,
+      refund_orders: 57,
+      best_day: {date: "Oct 31", revenue: 79154},
+      days: [
+        {date: "Oct 27", revenue: 28500, profit: 4200},
+        {date: "Oct 28", revenue: 31200, profit: 5100},
+        {date: "Oct 29", revenue: 34800, profit: 6800},
+        {date: "Oct 30", revenue: 29100, profit: 3900},
+        {date: "Oct 31", revenue: 79154, profit: 42800},
+        {date: "Nov 1", revenue: 21400, profit: 6200},
+        {date: "Nov 2", revenue: 8972, profit: 1987}
+      ],
+      note: "Sample data."
+    }));
+}
+loadData().then(d => {
+  document.getElementById('range-label').textContent = d.label || '7D';
+  document.getElementById('net-profit').textContent = money(d.net_profit);
+  document.getElementById('change').textContent = (d.profit_change_pct >= 0 ? '+' : '') + d.profit_change_pct + '%';
+  document.getElementById('margin').textContent = d.margin + '% margin';
+  document.getElementById('after-tax').textContent =
+    'After US taxes ' + money(d.after_tax) + ' (−' + money(d.tax_amount) + ', ' + d.tax_pct + '%)';
+  document.getElementById('revenue').textContent = money(d.revenue);
+  document.getElementById('orders').textContent = d.orders.toLocaleString() + ' orders';
+  document.getElementById('expenses').textContent = money(d.expenses);
+  document.getElementById('expenses-pct').textContent = d.expenses_pct + '% of revenue';
+  document.getElementById('refunds').textContent = money(d.refunds);
+  document.getElementById('refund-orders').textContent = d.refund_orders + ' orders';
+  if (d.best_day) {
+    document.getElementById('chart-sub').textContent =
+      (d.period || '7 days') + ' · best day ' + d.best_day.date + ' (' + money(d.best_day.revenue) + ')';
+  }
+  if (d.note) document.getElementById('note').textContent = d.note;
+
+  const labels = (d.days || []).map(x => x.date);
+  const rev = (d.days || []).map(x => x.revenue);
+  const prof = (d.days || []).map(x => x.profit);
+
+  new Chart(document.getElementById('chart'), {
+    type: 'line',
+    data: {
+      labels,
+      datasets: [
+        {
+          label: 'Revenue',
+          data: rev,
+          borderColor: '#6b6b6b',
+          backgroundColor: 'transparent',
+          tension: 0.35,
+          pointRadius: 0,
+          borderWidth: 2
+        },
+        {
+          label: 'Profit',
+          data: prof,
+          borderColor: '#f5a623',
+          backgroundColor: 'rgba(245,166,35,0.15)',
+          tension: 0.35,
+          pointRadius: 0,
+          borderWidth: 2.5,
+          fill: true
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { grid: { display: false }, ticks: { color: '#9a9a9a', font: { size: 11 } } },
+        y: {
+          grid: { color: '#2a2a2a' },
+          ticks: {
+            color: '#9a9a9a',
+            font: { size: 11 },
+            callback: v => '$' + (v/1000).toFixed(0) + 'k'
+          }
+        }
+      }
+    }
+  });
+});
+</script>
+</body>
+</html>
